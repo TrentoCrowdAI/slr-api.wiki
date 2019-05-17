@@ -6,5 +6,7 @@
 5. excute the comand `java -Xmx6g -jar jarfile.jar` to start the service on [http://localhost:8080](http://localhost:8080)
 
 On first startup, the service will download ~2GB of model files.
-the recommend free RAM is >= 8GB, where the heap memory get 6GB + off-heap memory 2GB
-If you want change the binded port number, you can find it in 'server/src/main/scala/org/allenai/scienceparse/SPServer.java' line 97
+
+The recommend free RAM is >= 8GB, where the heap memory get 6GB + off-heap memory 2GB.
+
+If you want change the binded port number, you can find it in 'server/src/main/scala/org/allenai/scienceparse/SPServer.java' line 97.
