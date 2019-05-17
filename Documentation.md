@@ -10,6 +10,6 @@ you can modify all relevant service path in [this config file](https://github.co
 
 On first startup, the service will download ~2GB of model files.
 
-The recommend free RAM is >= 8GB, where the heap memory get 6GB + off-heap memory 2GB.
+The recommend free RAM is >= 8GB, where the heap memory 6GB + off-heap memory 2GB.
 
 If you want change the binded port number, you can find it in 'server/src/main/scala/org/allenai/scienceparse/SPServer.java' line 97.
