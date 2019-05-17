@@ -1,1 +1,10 @@
-Apiary link [https://ese1.docs.apiary.io/#reference](https://ese1.docs.apiary.io/#reference)
+## the steps to deploy the pdf-parsing
+1. first, clone the realtive project from [https://github.com/allenai/science-parse](https://github.com/allenai/science-parse).
+2. you need to install JDK and SBT on your machine.
+3. excute the comand `sbt server/assembly` from the root path of project to compile the server into a super-jar file
+4. find the generated jar file 
+5. excute the comand `java -Xmx6g -jar jarfile.jar` to start the service on [http://localhost:8080](http://localhost:8080)
+
+On first startup, the service will download ~2GB of model files.
+the recommend free RAM is >= 8GB, where the heap memory get 6GB + off-heap memory 2GB
+If you want change the binded port number, you can find it in 'server/src/main/scala/org/allenai/scienceparse/SPServer.java' line 97
