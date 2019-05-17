@@ -1,4 +1,7 @@
-## the steps to deploy the pdf-parsing
+## the config
+you can modify all relevant service path in [this config file](https://github.com/TrentoCrowdAI/slr-api/blob/develop/src/config/index.js)
+
+## the steps to deploy the pdf-parsing service in localhost
 1. first, clone the realtive project from [https://github.com/allenai/science-parse](https://github.com/allenai/science-parse).
 2. you need to install JDK and SBT on your machine.
 3. excute the comand `sbt server/assembly` from the root path of project to compile the server into a super-jar file
