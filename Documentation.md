@@ -1,5 +1,5 @@
 ## the config
-you can modify all relevant service path in [this config file](https://github.com/TrentoCrowdAI/slr-api/blob/develop/src/config/index.js)
+you can modify all relevant service path(e.g. the pdf-parsing endpoint) in [this config file](https://github.com/TrentoCrowdAI/slr-api/blob/develop/src/config/index.js)
 
 ## the steps to deploy the pdf-parsing service in localhost
 1. first, clone the realtive project from [https://github.com/allenai/science-parse](https://github.com/allenai/science-parse).
