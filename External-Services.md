@@ -2,7 +2,7 @@
 
 Here you can find instructions regarding the external services used by our API
 
-## configuration
+## Configuration
 You can modify all relevant services URL calls(e.g. the pdf-parsing endpoint) in [this config file](https://github.com/TrentoCrowdAI/slr-api/blob/develop/src/config/index.js).
 
 Once you change the endpoints you will probably have to edit some parts of the code in order to make the calls work.
@@ -15,7 +15,7 @@ The endpoint we call for the pdf parsing(_http://scienceparse.allenai.org/v1_) i
 
 As of right now, the similarity search doesn't work properly, it just returns the Scopus results for a search on query "Trento". In fact, the delegate of the POST call `/search/similar` is simply calling the _scopusSearch_ delegate function, with `keyword="Trento"` in order to return some results to the client. The _similarSearch_ code(which you can find in `src/delegates/papers.delegate.js`) contains a comment with an example of how the call should be once you'll find a service for finding similar papers(`response = await conn.get(config.search_similar_server, queryData);`).
 
-## localhost deployment
+## Localhost deployment
 
 ### pdf parse
 
