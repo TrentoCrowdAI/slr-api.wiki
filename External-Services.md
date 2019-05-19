@@ -1,15 +1,15 @@
 # Services deployment and configuration
 
-Here you can find instructions regarding the services used by the api
+Here you can find instructions regarding the external services used by our API
 
 ## configuration
-You can modify all relevant services url calls(e.g. the pdf-parsing endpoint) in [this config file](https://github.com/TrentoCrowdAI/slr-api/blob/develop/src/config/index.js).
+You can modify all relevant services URL calls(e.g. the pdf-parsing endpoint) in [this config file](https://github.com/TrentoCrowdAI/slr-api/blob/develop/src/config/index.js).
 
-Once you change the endpoints you will probably have to edit some parts of the code, in order to make the calls work.
+Once you change the endpoints you will probably have to edit some parts of the code in order to make the calls work.
 
 ### pdf parse
 
-The endpoint we call for the pdf parsing is _http://scienceparse.allenai.org/v1_ but is rather unstable, it may take quite some time to get a result(we set a timeout of 10 seconds but you can change that - sometimes the API will return the result after 1 or 2 minutes). So we suggest to find another service or to deploy this one locally with the instruction show [below](https://github.com/TrentoCrowdAI/slr-api/wiki/External-Services#pdf-parse-1)
+The endpoint we call for the pdf parsing(_http://scienceparse.allenai.org/v1_) is rather unstable, it may take quite some time to get a result(we set a timeout of 10 seconds but you can change it - sometimes the API will return the result after 1 or 2 minutes). So we suggest to find another service or to deploy this one locally with the instructions shown [below](https://github.com/TrentoCrowdAI/slr-api/wiki/External-Services#pdf-parse-1)
 
 ### similar-paper search
 
