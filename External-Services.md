@@ -13,7 +13,14 @@ The endpoint we call for the pdf parsing(_http://scienceparse.allenai.org/v1_) i
 
 ### similar-paper search
 
-As of right now, the similarity search doesn't work properly, it just returns the Scopus results for a search on query "Trento". In fact, the delegate of the POST call `/search/similar` is simply calling the _scopusSearch_ delegate function, with `keyword="Trento"` in order to return some results to the client. The _similarSearch_ code(which you can find in `src/delegates/papers.delegate.js`) contains a comment with an example of how the call should be once you'll find a service for finding similar papers(`response = await conn.get(config.search_similar_server, queryData);`).
+The endpoint we call for the similar paper search(_https://crowdai-slr-api-dev.herokuapp.com/external/similar_), as of right now, the similarity search doesn't work properly, it just returns the Scopus results for a search on the title of query paper. (fake service)
+The parameters of input are:
+* **paperData** contains all property data of query paper,  
+* **start** offset position where we begin to get
+* **count** number of papers
+The output are the list of papers found
+
+to modify the callback operation on response(you can modify in `src/delegates/papers.delegate.js`)
 
 ## Localhost deployment
 
