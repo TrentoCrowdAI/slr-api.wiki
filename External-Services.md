@@ -18,6 +18,7 @@ The parameters of input are:
 * **paperData** contains all property data of query paper,  
 * **start** offset position where we begin to get
 * **count** number of papers
+
 The output are the list of papers found
 
 to modify the callback operation on response(you can modify in `src/delegates/papers.delegate.js`)
