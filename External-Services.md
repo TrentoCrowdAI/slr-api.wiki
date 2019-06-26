@@ -13,7 +13,8 @@ The endpoint we call for the pdf parsing(_http://scienceparse.allenai.org/v1_) i
 
 ### similar-paper search
 
-The endpoint we call for the similar paper search(_https://crowdai-slr-api-dev.herokuapp.com/external/similar_), as of right now, the similarity search doesn't work properly, it just returns the Scopus results for a search on the title of query paper. (fake service)
+The endpoint we call for the similar paper search(_https://crowdai-slr-api-dev.herokuapp.com/external/similar_), as of right now, the similarity search doesn't work properly, it just returns the Scopus results for a search on the title of query paper. (fake service).
+
 The parameters of input are:
 * **paperData** contains all property data of query paper,  
 * **start** offset position where we begin to get
