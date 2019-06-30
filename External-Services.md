@@ -11,16 +11,33 @@ Once you change the endpoints you will probably have to edit some parts of the c
 
 The endpoint we call for the pdf parsing(_http://scienceparse.allenai.org/v1_) is rather unstable, it may take quite some time to get a result(we set a timeout of 10 seconds but you can change it - sometimes the API will return the result after 1 or 2 minutes). So we suggest to find another service or to deploy this one locally with the instructions shown [below](https://github.com/TrentoCrowdAI/slr-api/wiki/External-Services#pdf-parse-1)
 
-### similar-paper search
+### similar-paper search (fake service)
 
-The endpoint we call for the similar paper search(_https://crowdai-slr-api-dev.herokuapp.com/external/similar_), as of right now, the similarity search doesn't work properly, it just returns the Scopus results for a search on the title of query paper. (fake service).
+The endpoint we call for the similar paper search(_https://crowdai-slr-api-dev.herokuapp.com/external/similar_), as of right now, the similarity search doesn't work properly, it just returns the Scopus results for a search on the title of query paper. .
 
 The parameters of input are:
-* **paperData** contains all property data of query paper,  
-* **start** offset position where we begin to get
-* **count** number of papers
+* **paperData** {object} is the object that contains all property data of paper to query,  
+* **start** {integer} offset position where we begin to get
+* **count** {integer} number of papers
 
-The output are the list of papers found
+The output are:
+* the list of papers found
+
+to modify the callback operation on response(you can modify in `src/delegates/papers.delegate.js`)
+
+### automated search (fake service)
+
+The endpoint is(_https://crowdai-slr-api-dev.herokuapp.com/external/automated_), 
+
+The parameters of input are:
+* **title** {string} name of topic  
+* **description** {string} description of topic
+* **arrayFilter** {array[object]} is a array of fiter object, where each filter containes(id,date_created,date_last_modified, date_deleted, data(project_id,predicate, inclusion_description, exclusion_description))
+* **start** {integer} offset position where we begin to get
+* **count** {integer} number of papers
+
+The output are:
+* the list of papers found
 
 to modify the callback operation on response(you can modify in `src/delegates/papers.delegate.js`)
 
