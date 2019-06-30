@@ -21,7 +21,9 @@ The parameters of input are:
 * **count** {integer} number of papers
 
 The output are:
-* the list of papers found
+* **results** {array[object]} the list of paper found
+* **totalResults** {integer} number of results found
+
 
 to modify the callback operation on response(you can modify in `src/delegates/papers.delegate.js`)
 
@@ -37,7 +39,8 @@ The parameters of input are:
 * **count** {integer} number of papers
 
 The output are:
-* the list of papers found
+* **results** {array[object]} the list of paper found
+* **totalResults** {integer} number of results found
 
 to modify the callback operation on response(you can modify in `src/delegates/papers.delegate.js`)
 
