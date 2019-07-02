@@ -35,8 +35,8 @@ The parameters of input are:
 * **title** {string} name of topic  
 * **description** {string} description of topic
 * **arrayFilter** {array[object]} is a array of fiter object, where each filter containes(id,date_created,date_last_modified, date_deleted, data(project_id,predicate, inclusion_description, exclusion_description))
-* **min_confidence ** {float} minimum confidence value of post (between 0 and 1)
-* **max_confidence ** {float} maximum confidence value of post (between 0 and 1)
+* **min_confidence** {float} minimum confidence value of post (between 0 and 1)
+* **max_confidence** {float} maximum confidence value of post (between 0 and 1)
 * **start** {integer} offset position where we begin to get
 * **count** {integer} number of papers
 
