@@ -46,6 +46,41 @@ The output are:
 
 to modify the callback operation on response(you can modify in `src/delegates/papers.delegate.js`)
 
+
+
+### automated screening (fake service)
+
+The endpoint is(_https://crowdai-slr-api-dev.herokuapp.com/external/automatedEvaluation_), 
+
+The parameters of input are:
+* **arrayPaper** {array[object]} is a array of paper object to evaluate
+* **arrayFilter** {array[object]} is a array of fiter object, where each filter containes(id,date_created,date_last_modified, date_deleted, data(project_id,predicate, inclusion_description, exclusion_description))
+
+The output is a object where it has all paper_id as property name and each property contains a another object that has "value" , is final confidence value of paper, "filter", is a array that contains the tuple of {filter_id -> filter_value}.
+ES of output : 
+`{ 
+     paper1 : 
+     {
+          value: 0.50, 
+          filters:[
+                    {filter1: 0.40},
+                    {filter2: 0.60}
+                  ]
+     },
+     paper2 : 
+     {
+         value: 0.50, 
+         filters:[
+                    {filter1: 0.40},
+                    {filter2: 0.60}
+                  ]
+`
+
+
+to modify the callback operation on response(you can modify in `src/delegates/papers.delegate.js`)
+
+
+
 ## Localhost deployment
 
 ### pdf parse
