@@ -57,6 +57,7 @@ The parameters of input are:
 * **arrayFilter** {array[object]} is a array of fiter object, where each filter containes(id,date_created,date_last_modified, date_deleted, data(project_id,predicate, inclusion_description, exclusion_description))
 
 The output is a object where it has all paper_id as property name and each property contains a another object that has "value" , is final confidence value of paper, "filter", is a array that contains the tuple of {filter_id -> filter_value}.
+
 ES of output : 
 `{ 
      paper1 : 
@@ -77,7 +78,7 @@ ES of output :
 `
 
 
-to modify the callback operation on response(you can modify in `src/delegates/papers.delegate.js`)
+to modify the callback operation on response(you can modify in `src/delegates/screening.delegate.js`)
 
 
 
