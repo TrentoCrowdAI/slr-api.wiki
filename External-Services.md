@@ -80,6 +80,8 @@ ES of output :
 `
 
 The endpoint to get progress is( GET _https://crowdai-slr-api-dev.herokuapp.com/external/automatedEvaluation_), 
+
+
 all requests that arrive before 3 seconds after doing automatedEvaluation will return **false** and those arriving after 3 seconds will return **true**
 The parameters of input are:
 * **project_id** {int}
