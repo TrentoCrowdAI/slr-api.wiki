@@ -9,11 +9,11 @@ Once you change the endpoints you will probably have to edit some parts of the c
 
 ### pdf parse
 
-The endpoint we call for the pdf parsing(_http://scienceparse.allenai.org/v1_) is rather unstable, it may take quite some time to get a result(we set a timeout of 10 seconds but you can change it - sometimes the API will return the result after 1 or 2 minutes). So we suggest to find another service or to deploy this one locally with the instructions shown [below](https://github.com/TrentoCrowdAI/slr-api/wiki/External-Services#pdf-parse-1)
+The endpoint we call for the pdf parsing( POST _http://scienceparse.allenai.org/v1_) is rather unstable, it may take quite some time to get a result(we set a timeout of 10 seconds but you can change it - sometimes the API will return the result after 1 or 2 minutes). So we suggest to find another service or to deploy this one locally with the instructions shown [below](https://github.com/TrentoCrowdAI/slr-api/wiki/External-Services#pdf-parse-1)
 
 ### similar-paper search (fake service)
 
-The endpoint we call for the similar paper search(_https://crowdai-slr-api-dev.herokuapp.com/external/similar_), as of right now, the similarity search doesn't work properly, it just returns the Scopus results for a search on the title of query paper. .
+The endpoint we call for the similar paper search( POST _https://crowdai-slr-api-dev.herokuapp.com/external/similar_), as of right now, the similarity search doesn't work properly, it just returns the Scopus results for a search on the title of query paper. .
 
 The parameters of input are:
 * **paperData** {object} is the object that contains all property data of paper to query,  
@@ -29,7 +29,7 @@ to modify the callback operation on response(you can modify in `src/delegates/pa
 
 ### automated search (fake service)
 
-The endpoint is(_https://crowdai-slr-api-dev.herokuapp.com/external/automated_), 
+The endpoint is( POST _https://crowdai-slr-api-dev.herokuapp.com/external/automated_), 
 
 The parameters of input are:
 * **title** {string} name of topic  
@@ -50,11 +50,13 @@ to modify the callback operation on response(you can modify in `src/delegates/pa
 
 ### automated screening (fake service)
 
-The endpoint is(_https://crowdai-slr-api-dev.herokuapp.com/external/automatedEvaluation_), 
+The endpoint is( POST _https://crowdai-slr-api-dev.herokuapp.com/external/automatedEvaluation_), 
 
 The parameters of input are:
 * **arrayPaper** {array[object]} is a array of paper object to evaluate
-* **arrayFilter** {array[object]} is a array of fiter object, where each filter containes(id,date_created,date_last_modified, date_deleted, data(project_id,predicate, inclusion_description, exclusion_description))
+* **arrayFilter** {array[object]} is a array of fiter object, where each filter 
+containes(id,date_created,date_last_modified, date_deleted, data(project_id,predicate, inclusion_description, exclusion_description))
+* **project_id** {int} is project id to mark the progress
 
 The output is a object where it has all paper_id as property name and each property contains a another object that has "value" , is final confidence value of paper, "filter", is a array that contains the tuple of {filter_id -> filter_value}.
 
@@ -77,6 +79,10 @@ ES of output :
                   ]
 `
 
+The endpoint to get progress is( GET _https://crowdai-slr-api-dev.herokuapp.com/external/automatedEvaluation_), 
+all requests that arrive before 3 seconds after doing automatedEvaluation will return **false** and those arriving after 3 seconds will return **true**
+The parameters of input are:
+* **project_id** {int}
 
 to modify the callback operation on response(you can modify in `src/delegates/screening.delegate.js`)
 
